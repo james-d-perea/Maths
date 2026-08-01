@@ -1,0 +1,375 @@
+/* ======================================================
+   Math Brush-Up — shared styles
+   Bright, playful theme for kids
+   ====================================================== */
+
+:root {
+  --blue: #2563eb;
+  --cyan: #0891b2;
+  --teal: #0d9488;
+  --seafoam: #14b8a6;
+  --orange: #ff9f43;
+  --yellow: #ffd93d;
+  --green: #2ecc71;
+  --red: #ff5252;
+  --ink: #0f2942;
+  --card-bg: #ffffff;
+  --radius: 24px;
+  font-size: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", Verdana, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 50%, var(--teal) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 32px 16px 64px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* floating decorative shapes on the background */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.25;
+  z-index: 0;
+}
+body::before {
+  width: 220px;
+  height: 220px;
+  background: var(--seafoam);
+  top: -60px;
+  left: -60px;
+}
+body::after {
+  width: 260px;
+  height: 260px;
+  background: var(--cyan);
+  bottom: -80px;
+  right: -80px;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Landing page ---------- */
+
+.hero-title {
+  font-size: 2.6rem;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  margin: 24px 0 4px;
+}
+
+.hero-subtitle {
+  text-align: center;
+  color: #fff;
+  opacity: 0.95;
+  font-size: 1.15rem;
+  margin: 0 0 40px;
+}
+
+.kid-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  width: 100%;
+}
+
+.kid-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 240px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 12px 0 rgba(0,0,0,0.12), 0 12px 24px rgba(0,0,0,0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 4px solid transparent;
+}
+
+.kid-card:hover, .kid-card:focus-visible {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 0 rgba(0,0,0,0.12), 0 20px 30px rgba(0,0,0,0.2);
+}
+
+.kid-card.eve { border-color: var(--blue); }
+.kid-card.isla { border-color: var(--seafoam); }
+
+.kid-emoji {
+  font-size: 3.6rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.kid-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.kid-age {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 14px;
+}
+
+.kid-cta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.kid-card.eve .kid-cta { background: var(--blue); }
+.kid-card.isla .kid-cta { background: var(--seafoam); }
+
+.footer-note {
+  margin-top: 48px;
+  color: #fff;
+  opacity: 0.85;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Practice page ---------- */
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.back-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.2);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.back-link:hover { background: rgba(255,255,255,0.32); }
+
+.practice-title {
+  color: #fff;
+  font-size: 1.8rem;
+  text-align: center;
+  margin: 6px 0 18px;
+  text-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.progress-track {
+  width: 100%;
+  height: 16px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.problem-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  width: 100%;
+  box-shadow: 0 12px 0 rgba(0,0,0,0.12), 0 12px 24px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.problem-count {
+  font-weight: 700;
+  color: #5b8299;
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.problem-question {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 8px 0 26px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.answer-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.answer-input {
+  font-size: 1.3rem;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 3px solid #d5e8ef;
+  width: 160px;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.answer-input:focus { border-color: var(--teal); }
+
+.check-btn {
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 12px 28px;
+  border-radius: 14px;
+  border: none;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.check-btn:hover { background: #0f766e; }
+.check-btn:active { transform: scale(0.96); }
+
+.feedback {
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  min-height: 1.4em;
+}
+.feedback.correct { color: var(--green); }
+.feedback.wrong { color: var(--red); }
+
+.shake {
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+
+.hint-text {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #5b8299;
+}
+
+/* ---------- Celebration overlay ---------- */
+
+#emoji-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.emoji-piece {
+  position: absolute;
+  top: -60px;
+  font-size: 2rem;
+  animation-name: fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
+}
+
+/* ---------- Completion screen ---------- */
+
+.complete-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 44px 30px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 0 rgba(0,0,0,0.12), 0 12px 24px rgba(0,0,0,0.18);
+}
+
+.complete-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.complete-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.complete-sub {
+  color: #666;
+  margin: 0 0 20px;
+}
+
+.stars-row {
+  font-size: 2rem;
+  letter-spacing: 6px;
+  margin-bottom: 22px;
+}
+
+.more-btn {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: none;
+  background: var(--orange);
+  color: #fff;
+  cursor: pointer;
+}
+.more-btn:hover { background: #f08a1f; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; }
+  .kid-card { width: 100%; max-width: 280px; }
+  .problem-question { font-size: 1.4rem; }
+  .answer-input { width: 130px; }
+}
