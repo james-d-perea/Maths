@@ -1,100 +1,102 @@
 /* ======================================================
    Isla's problem generators (age 13 · grade 7-8 skills)
-   Topics: two-step equations, percentages, fraction/decimal
-   operations, ratios, negative numbers & order of operations.
+   Topic focus: Pre-Algebra / Algebra
    Each generator takes an rng function and returns
    { question, answer, tolerance? }
    ====================================================== */
 
 const ISLA_GENERATORS = [
 
-  // 1. Two-step linear equation
+  // 1. One-step equations (add, subtract, multiply, divide)
+  function oneStepEquation(rng) {
+    const kind = choice(rng, ["add", "sub", "mul", "div"]);
+    if (kind === "add") {
+      const x = randInt(rng, -20, 20) || 4;
+      const a = randInt(rng, 2, 30);
+      const c = x + a;
+      return { question: `x + ${a} = ${c}. Solve for x.`, answer: x };
+    }
+    if (kind === "sub") {
+      const x = randInt(rng, -20, 20) || 4;
+      const a = randInt(rng, 2, 30);
+      const c = x - a;
+      return { question: `x − ${a} = ${c}. Solve for x.`, answer: x };
+    }
+    if (kind === "mul") {
+      const x = randInt(rng, -12, 12) || 3;
+      const a = randInt(rng, 2, 9);
+      const c = a * x;
+      return { question: `${a}x = ${c}. Solve for x.`, answer: x };
+    }
+    // div
+    const a = randInt(rng, 2, 9);
+    const c = randInt(rng, -10, 10) || 2; // this is x ÷ a
+    const x = a * c;
+    return { question: `x ÷ ${a} = ${c}. Solve for x.`, answer: x };
+  },
+
+  // 2. Two-step equation
   function twoStepEquation(rng) {
     const a = randInt(rng, 2, 9);
     let x = randInt(rng, -12, 12);
     while (x === 0) x = randInt(rng, -12, 12);
     const b = randInt(rng, -20, 20);
     const c = a * x + b;
-    const bPart = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
     return {
-      question: `${a}x ${bPart} = ${c}. Solve for x.`,
+      question: `${a}x${signedTerm(b)} = ${c}. Solve for x.`,
       answer: x,
     };
   },
 
-  // 2. Percentage of a number
-  function percentageOf(rng) {
-    const base = choice(rng, [20, 40, 50, 60, 80, 90, 120, 150, 200, 240]);
-    const pct = choice(rng, [5, 10, 15, 20, 25, 50, 75]);
-    const ans = round2((base * pct) / 100);
+  // 3. Distributive property equation
+  function distributiveEquation(rng) {
+    const a = randInt(rng, 2, 6);
+    let x = randInt(rng, -10, 10);
+    while (x === 0) x = randInt(rng, -10, 10);
+    let b = randInt(rng, -10, 10);
+    while (b === 0) b = randInt(rng, -10, 10);
+    const c = a * (x + b);
     return {
-      question: `What is ${pct}% of ${base}?`,
-      answer: ans,
-      tolerance: 0.05,
+      question: `${a}(x${signedTerm(b)}) = ${c}. Solve for x.`,
+      answer: x,
     };
   },
 
-  // 3. Fraction multiplication
-  function fractionMultiply(rng) {
-    const d1 = randInt(rng, 2, 6);
-    const n1 = randInt(rng, 1, d1 - 1);
-    const d2 = randInt(rng, 2, 6);
-    const n2 = randInt(rng, 1, d2 - 1);
-    const ans = round2((n1 * n2) / (d1 * d2));
+  // 4. Variables on both sides
+  function bothSidesEquation(rng) {
+    let a = randInt(rng, 2, 9);
+    let c = randInt(rng, 2, 9);
+    while (c === a) c = randInt(rng, 2, 9);
+    let x = randInt(rng, -12, 12);
+    while (x === 0) x = randInt(rng, -12, 12);
+    const b = randInt(rng, -15, 15);
+    const d = (a - c) * x + b;
     return {
-      question: `${n1}/${d1} × ${n2}/${d2} = ? (answer as a decimal, e.g. 0.25)`,
-      answer: ans,
-      tolerance: 0.01,
+      question: `${a}x${signedTerm(b)} = ${c}x${signedTerm(d)}. Solve for x.`,
+      answer: x,
     };
   },
 
-  // 4. Ratio word problem
-  function ratioWordProblem(rng) {
-    const r1 = randInt(rng, 2, 5);
-    let r2 = randInt(rng, 2, 5);
-    while (r2 === r1) r2 = randInt(rng, 2, 5);
-    const k = randInt(rng, 2, 8);
-    const amount1 = r1 * k;
-    const ans = r2 * k;
-    const pairs = [
-      ["flour", "sugar", "cups"],
-      ["blue paint", "yellow paint", "litres"],
-      ["red beads", "white beads", "beads"],
-      ["orange juice", "water", "cups"],
-    ];
-    const [thingA, thingB, unit] = choice(rng, pairs);
+  // 5. Evaluate an expression by substitution
+  function evaluateExpression(rng) {
+    const xVal = randInt(rng, -10, 10);
+    const a = randInt(rng, 2, 9);
+    const b = randInt(rng, -20, 20);
     return {
-      question: `A recipe mixes ${thingA} and ${thingB} in a ratio of ${r1}:${r2}. If you use ${amount1} ${unit} of ${thingA}, how many ${unit} of ${thingB} do you need?`,
-      answer: ans,
+      question: `If x = ${xVal}, what is ${a}x${signedTerm(b)}?`,
+      answer: a * xVal + b,
     };
   },
 
-  // 5. Negative numbers & order of operations
-  function orderOfOperations(rng) {
-    const a = randInt(rng, -10, 10) || 3;
-    const b = randInt(rng, 2, 9);
-    const c = randInt(rng, 2, 9);
-    const pattern = choice(rng, ["addMul", "parenMul", "subMul"]);
-    if (pattern === "addMul") {
-      return { question: `${a} + ${b} × ${c} = ?`, answer: a + b * c };
-    } else if (pattern === "parenMul") {
-      return { question: `(${a} + ${b}) × ${c} = ?`, answer: (a + b) * c };
+  // 6. Exponents and square roots
+  function exponentsOrRoots(rng) {
+    if (rng() > 0.5) {
+      const a = randInt(rng, 2, 15);
+      return { question: `${a}² = ?`, answer: a * a };
     } else {
-      return { question: `${a} − ${b} × ${c} = ?`, answer: a - b * c };
+      const a = randInt(rng, 2, 12);
+      const sq = a * a;
+      return { question: `√${sq} = ?`, answer: a };
     }
-  },
-
-  // 6. Percentage discount word problem
-  function percentDiscount(rng) {
-    const price = randInt(rng, 10, 90);
-    const pct = choice(rng, [10, 20, 25, 50]);
-    const ans = round2(price * (1 - pct / 100));
-    const items = ["shirt", "backpack", "video game", "pair of shoes", "book"];
-    const item = choice(rng, items);
-    return {
-      question: `A ${item} costs $${price}. It's on sale for ${pct}% off. What is the sale price? (in dollars, e.g. 12.50)`,
-      answer: ans,
-      tolerance: 0.05,
-    };
   },
 ];

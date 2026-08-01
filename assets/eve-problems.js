@@ -1,91 +1,91 @@
 /* ======================================================
    Eve's problem generators (age 11 · grade 5-6 skills)
-   Topics: multiplication, division, fractions (same
-   denominator), decimals, word problems.
+   Topic focus: Order of Operations (PEMDAS)
    Each generator takes an rng function and returns
    { question, answer, tolerance? }
+   All results are kept non-negative whole numbers.
    ====================================================== */
 
 const EVE_GENERATORS = [
 
-  // 1. Multiplication
-  function multiplyFacts(rng) {
-    const a = randInt(rng, 12, 89);
+  // 1. Addition + multiplication (no parens — multiplication first)
+  function addThenMultiply(rng) {
+    const a = randInt(rng, 1, 15);
     const b = randInt(rng, 2, 9);
+    const c = randInt(rng, 2, 9);
     return {
-      question: `${a} × ${b} = ?`,
-      answer: a * b,
+      question: `${a} + ${b} × ${c} = ?`,
+      answer: a + b * c,
     };
   },
 
-  // 2. Division with no remainder
-  function divideExact(rng) {
+  // 2. Multiplication then subtraction
+  function multiplyThenSubtract(rng) {
+    const a = randInt(rng, 2, 9);
     const b = randInt(rng, 2, 9);
-    const result = randInt(rng, 3, 20);
-    const a = b * result;
+    let c = randInt(rng, 1, a * b - 1);
+    if (c < 1) c = 1;
     return {
-      question: `${a} ÷ ${b} = ?`,
-      answer: result,
+      question: `${a} × ${b} − ${c} = ?`,
+      answer: a * b - c,
     };
   },
 
-  // 3. Fraction addition (same denominator)
-  function fractionAdd(rng) {
-    const d = choice(rng, [4, 5, 6, 8, 10, 12]);
-    const n1 = randInt(rng, 1, d - 2);
-    const n2 = randInt(rng, 1, d - 1 - n1);
+  // 3. Parentheses first, then multiply
+  function parensThenMultiply(rng) {
+    const a = randInt(rng, 1, 12);
+    const b = randInt(rng, 1, 12);
+    const c = randInt(rng, 2, 9);
     return {
-      question: `${n1}/${d} + ${n2}/${d} = ?/${d}   (just type the top number)`,
-      answer: n1 + n2,
+      question: `(${a} + ${b}) × ${c} = ?`,
+      answer: (a + b) * c,
     };
   },
 
-  // 4. Decimal addition/subtraction (money-style)
-  function decimalMoney(rng) {
-    const a = randInt(rng, 150, 999) / 100;
-    const b = randInt(rng, 50, 499) / 100;
-    const isAdd = rng() > 0.5;
-    if (isAdd) {
-      return {
-        question: `$${a.toFixed(2)} + $${b.toFixed(2)} = ? (in dollars, e.g. 4.25)`,
-        answer: round2(a + b),
-        tolerance: 0.005,
-      };
-    } else {
-      const big = Math.max(a, b);
-      const small = Math.min(a, b);
-      return {
-        question: `$${big.toFixed(2)} − $${small.toFixed(2)} = ? (in dollars, e.g. 4.25)`,
-        answer: round2(big - small),
-        tolerance: 0.005,
-      };
-    }
-  },
-
-  // 5. Word problem — multiplication
-  function wordMultiply(rng) {
-    const packs = randInt(rng, 3, 12);
-    const perPack = randInt(rng, 4, 15);
-    const names = ["Eve", "Sam", "Maya", "Leo", "Ben", "Ava"];
-    const items = ["stickers", "trading cards", "marbles", "crayons", "stamps", "beads"];
-    const name = choice(rng, names);
-    const item = choice(rng, items);
+  // 4. Division then addition
+  function divideThenAdd(rng) {
+    const b = randInt(rng, 2, 9);
+    const quotient = randInt(rng, 2, 12);
+    const a = b * quotient;
+    const c = randInt(rng, 1, 20);
     return {
-      question: `${name} has ${packs} packs of ${item} with ${perPack} in each pack. How many ${item} in total?`,
-      answer: packs * perPack,
+      question: `${a} ÷ ${b} + ${c} = ?`,
+      answer: quotient + c,
     };
   },
 
-  // 6. Word problem — sharing / division
-  function wordDivide(rng) {
-    const friends = randInt(rng, 2, 8);
-    const each = randInt(rng, 3, 15);
-    const total = friends * each;
-    const items = ["candies", "cookies", "pencils", "balloons", "cupcakes"];
-    const item = choice(rng, items);
+  // 5. Multiplication with subtraction inside parentheses
+  function multiplyParenSubtract(rng) {
+    const a = randInt(rng, 2, 9);
+    const b = randInt(rng, 3, 15);
+    const c = randInt(rng, 1, b - 1);
     return {
-      question: `${total} ${item} are shared equally among ${friends} friends. How many ${item} does each friend get?`,
-      answer: each,
+      question: `${a} × (${b} − ${c}) = ?`,
+      answer: a * (b - c),
+    };
+  },
+
+  // 6. A simple exponent (square) combined with multiplication
+  function squareThenMultiply(rng) {
+    const a = randInt(rng, 2, 6);
+    const b = randInt(rng, 2, 9);
+    const c = randInt(rng, 2, 9);
+    return {
+      question: `${a}² + ${b} × ${c} = ?`,
+      answer: a * a + b * c,
+    };
+  },
+
+  // 7. Three-step expression: add, multiply, subtract
+  function threeStepMix(rng) {
+    const a = randInt(rng, 1, 10);
+    const b = randInt(rng, 2, 9);
+    const c = randInt(rng, 2, 9);
+    const maxD = Math.max(1, Math.min(20, a + b * c - 1));
+    const d = randInt(rng, 1, maxD);
+    return {
+      question: `${a} + ${b} × ${c} − ${d} = ?`,
+      answer: a + b * c - d,
     };
   },
 ];

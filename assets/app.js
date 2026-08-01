@@ -53,6 +53,13 @@ function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
+// Formats a number as a trailing signed term for equation display,
+// e.g. signedTerm(5) => " + 5", signedTerm(-3) => " − 3", signedTerm(0) => ""
+function signedTerm(n) {
+  if (n === 0) return "";
+  return n > 0 ? ` + ${n}` : ` − ${Math.abs(n)}`;
+}
+
 /* ---------- Date helpers ---------- */
 
 function todayStr() {
