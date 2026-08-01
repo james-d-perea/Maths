@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Isla's Math Practice</title>
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌈</text></svg>" />
+</head>
+<body>
+  <div id="emoji-burst"></div>
+
+  <div class="page-wrap">
+    <div class="top-bar">
+      <a class="back-link" href="index.html">← Home</a>
+    </div>
+    <h1 class="practice-title">🌈 Isla's Math Practice</h1>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="problem-card" id="problem-card">
+      <p class="problem-count" id="problem-count">Problem 1 of 5</p>
+      <p class="problem-question" id="problem-question">Loading…</p>
+
+      <form class="answer-form" id="answer-form">
+        <input
+          class="answer-input"
+          id="answer-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Your answer"
+        />
+        <button class="check-btn" id="check-btn" type="submit">Check ✓</button>
+      </form>
+
+      <p class="feedback" id="feedback"></p>
+      <p class="hint-text">Numbers only — decimals or negatives (like -4 or 4.25) are okay too.</p>
+    </div>
+
+    <div class="complete-card hidden" id="complete-card">
+      <span class="complete-emoji">🏆</span>
+      <p class="complete-title">All done!</p>
+      <p class="complete-sub" id="complete-sub"></p>
+      <div class="stars-row">⭐⭐⭐⭐⭐</div>
+      <button class="more-btn hidden" id="more-btn">Practice more now</button>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/isla-problems.js"></script>
+  <script>
+    initPractice({
+      kidKey: "isla",
+      kidName: "Isla",
+      generators: ISLA_GENERATORS,
+      count: 5,
+    });
+  </script>
+</body>
+</html>
